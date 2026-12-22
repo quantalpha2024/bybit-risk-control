@@ -1,0 +1,15 @@
+pytest
+pytest-asyncio
+requests
+httpx
+aiohttp
+websockets
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+rich
+python-dotenv
+pandas
+numpy
+pybit
