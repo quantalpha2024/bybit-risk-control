@@ -8,6 +8,7 @@ import (
 	"sync"
 
 	"github.com/quantalpha2024/bybit-risk-control/internal/risk"
+	rulefilter "github.com/quantalpha2024/bybit-risk-control/internal/rules"
 )
 
 type server struct {
@@ -59,7 +60,17 @@ func (s *server) routes() *http.ServeMux {
 	mux.HandleFunc("POST /api/v1/fills", s.handleFill)
 	mux.HandleFunc("POST /api/v1/kill-switch", s.handleKillSwitch)
 	mux.HandleFunc("POST /api/v1/markets", s.handleMarket)
+	mux.HandleFunc("POST /api/v1/orders/evaluate", s.handleEvaluate)
 	return mux
+}
+
+func (s *server) handleEvaluate(w http.ResponseWriter, r *http.Request) {
+	var in rulefilter.Input
+	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid json"})
+		return
+	}
+	writeJSON(w, http.StatusOK, rulefilter.Evaluate(in))
 }
 
 func (s *server) handleCheck(w http.ResponseWriter, r *http.Request) {

@@ -20,6 +20,7 @@
 - `POST /api/v1/fills`：记录成交，更新持仓与开仓均价
 - `POST /api/v1/kill-switch`：开关账户强平开关
 - `POST /api/v1/markets`：更新行情快照（演示用）
+- `POST /api/v1/orders/evaluate`：按四层规则（USER_SYMBOL → USER → SYMBOL → GLOBAL）逐字段独立解析生效规则，并返回每笔订单的 `effectiveRules` 与接受/拒绝原因
 - `GET /healthz`：健康检查
 
 ## 快速开始
@@ -49,7 +50,18 @@ cmd/riskd/main.go           HTTP 服务入口与演示配置
 internal/risk/types.go      领域类型与风控参数
 internal/risk/engine.go     风控引擎核心逻辑
 internal/risk/engine_test.go 单元测试
+internal/rules/types.go       层级规则输入/输出模型
+internal/rules/evaluate.go    字段独立解析 + 订单校验
+internal/rules/evaluate_test.go 规则解析与示例测试
 ```
+
+### 四层规则要点
+
+- 每个字段独立按 `USER_SYMBOL → USER → SYMBOL → GLOBAL` 查找第一个已配置值，命中即停止并记录 `source`
+- `allowTrading` 只查 `USER_SYMBOL → USER → SYMBOL`（不查 GLOBAL），缺省 `true / DEFAULT`
+- `allowMarket` 查四层，缺省 `true / DEFAULT`
+- `maxOrderNotional` 查四层，无默认值，缺省不校验
+- 拒绝原因可同时返回：`TRADING_DISABLED`、`MARKET_ORDER_DISABLED`、`MAX_ORDER_NOTIONAL_EXCEEDED`
 
 ## 说明
 
