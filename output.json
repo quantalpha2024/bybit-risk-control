@@ -1,0 +1,88 @@
+{
+  "orders": [
+    {
+      "orderId": "o1",
+      "status": "REJECTED",
+      "reasons": [
+        "TRADING_DISABLED",
+        "MARKET_ORDER_DISABLED",
+        "MAX_ORDER_NOTIONAL_EXCEEDED"
+      ],
+      "effectiveRules": {
+        "maxOrderNotional": {
+          "value": "50000",
+          "source": "USER_SYMBOL"
+        },
+        "allowMarket": {
+          "value": false,
+          "source": "USER_SYMBOL"
+        },
+        "allowTrading": {
+          "value": false,
+          "source": "USER_SYMBOL"
+        }
+      }
+    },
+    {
+      "orderId": "o2",
+      "status": "REJECTED",
+      "reasons": [
+        "TRADING_DISABLED"
+      ],
+      "effectiveRules": {
+        "maxOrderNotional": {
+          "value": "100000",
+          "source": "GLOBAL"
+        },
+        "allowMarket": {
+          "value": true,
+          "source": "DEFAULT"
+        },
+        "allowTrading": {
+          "value": false,
+          "source": "USER"
+        }
+      }
+    },
+    {
+      "orderId": "o3",
+      "status": "REJECTED",
+      "reasons": [
+        "TRADING_DISABLED"
+      ],
+      "effectiveRules": {
+        "maxOrderNotional": {
+          "value": "100000",
+          "source": "GLOBAL"
+        },
+        "allowMarket": {
+          "value": true,
+          "source": "DEFAULT"
+        },
+        "allowTrading": {
+          "value": false,
+          "source": "SYMBOL"
+        }
+      }
+    },
+    {
+      "orderId": "o4",
+      "status": "ACCEPTED",
+      "reasons": [],
+      "effectiveRules": {
+        "maxOrderNotional": {
+          "value": "100000",
+          "source": "GLOBAL"
+        },
+        "allowMarket": {
+          "value": true,
+          "source": "DEFAULT"
+        },
+        "allowTrading": {
+          "value": true,
+          "source": "DEFAULT"
+        }
+      }
+    }
+  ]
+}
